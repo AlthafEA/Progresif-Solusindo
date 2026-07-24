@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Progresif Solusindo - Solusi Keamanan &amp; IT</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-navy": "#0F172A",
+                        "brand-blue": "#3B82F6",
+                        "brand-red": "#EF4444",
+                        "brand-light": "#f8fafc",
+                        "brand-gray": "#94a3b8"
+                    },
+                    fontFamily: {
+                        "poppins": ["Poppins", "sans-serif"],
+                        "lato": ["Lato", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Scroll Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Stagger children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(7) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+        .stagger-children.visible > *:nth-child(8) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Navbar shrink on scroll */
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Active nav link */
+        .nav-link.active {
+            color: #3B82F6 !important;
+            font-weight: 700;
+        }
+
+        /* Counter animation */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Scroll to top */
+        .scroll-top-btn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* Partner logos animation */
+        @keyframes scrollLogos {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .logo-scroll {
+            animation: scrollLogos 20s linear infinite;
+        }
+
+        .logo-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        /* Tooltip */
+        .tooltip-container {
+            position: relative;
+        }
+
+        .tooltip-container .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0F172A;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            transition: opacity 0.2s;
+            z-index: 50;
+        }
+
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Card shine effect */
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-shine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.08) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .card-shine:hover::before {
+            opacity: 1;
+            animation: shine 0.6s ease forwards;
+        }
+
+        @keyframes shine {
+            from { left: -100%; }
+            to { left: 100%; }
+        }
+
+        /* Hamburger animation */
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #64748b;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Form focus */
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-brand-light text-brand-navy antialiased selection:bg-brand-blue selection:text-white">
+
+    <!-- TopNavBar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center h-[72px]">
+            <a class="font-poppins text-xl font-bold flex items-center gap-1" href="#beranda">
+                <span class="text-brand-red">PROGRESIF</span>
+                <span class="text-brand-navy">SOLUSINDO</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="nav-link text-sm font-semibold tracking-wide text-slate-500 hover:text-brand-blue transition-colors duration-200" href="#beranda">Beranda</a>
+                <a class="nav-link text-sm font-semibold tracking-wide text-slate-500 hover:text-brand-blue transition-colors duration-200" href="#profil">Profil</a>
+                <a class="nav-link text-sm font-semibold tracking-wide text-slate-500 hover:text-brand-blue transition-colors duration-200" href="#layanan">Layanan</a>
+                <a class="nav-link text-sm font-semibold tracking-wide text-slate-500 hover:text-brand-blue transition-colors duration-200" href="#produk">Produk</a>
+                <a class="nav-link text-sm font-semibold tracking-wide text-slate-500 hover:text-brand-blue transition-colors duration-200" href="#kontak">Kontak</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a class="inline-flex items-center gap-2 bg-brand-red text-white font-bold px-6 py-3 rounded-lg hover:bg-red-600 hover:shadow-lg hover:shadow-red-500/20 transition-all duration-300 text-sm" href="#kontak">
+                    <span class="material-symbols-outlined text-[18px]">mail</span>
+                    Hubungi Kami
+                </a>
+            </div>
+
+            <!-- Hamburger -->
+            <button id="hamburger-btn" class="md:hidden hamburger flex flex-col justify-center items-center w-10 h-10">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t border-slate-100">
+            <nav class="flex flex-col px-6 py-4 gap-1">
+                <a class="nav-link text-sm font-semibold text-slate-600 hover:text-brand-blue hover:bg-blue-50 px-4 py-3 rounded-lg transition-all" href="#beranda">Beranda</a>
+                <a class="nav-link text-sm font-semibold text-slate-600 hover:text-brand-blue hover:bg-blue-50 px-4 py-3 rounded-lg transition-all" href="#profil">Profil</a>
+                <a class="nav-link text-sm font-semibold text-slate-600 hover:text-brand-blue hover:bg-blue-50 px-4 py-3 rounded-lg transition-all" href="#layanan">Layanan</a>
+                <a class="nav-link text-sm font-semibold text-slate-600 hover:text-brand-blue hover:bg-blue-50 px-4 py-3 rounded-lg transition-all" href="#produk">Produk</a>
+                <a class="nav-link text-sm font-semibold text-slate-600 hover:text-brand-blue hover:bg-blue-50 px-4 py-3 rounded-lg transition-all" href="#kontak">Kontak</a>
+                <a class="mt-2 text-center bg-brand-red text-white font-bold px-6 py-3 rounded-lg text-sm" href="#kontak">Hubungi Kami</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="beranda" class="bg-brand-light pt-[120px] pb-16 md:pt-[160px] md:pb-24 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <div class="flex flex-col gap-6 fade-left">
+                        <div class="inline-flex items-center gap-2 bg-blue-50 text-brand-blue font-semibold text-xs tracking-wider uppercase px-4 py-2 rounded-full w-fit">
+                            <span class="material-symbols-outlined text-[16px] icon-fill">verified</span>
+                            Terpercaya Sejak 2015
+                        </div>
+                        <h1 class="font-poppins text-3xl md:text-5xl lg:text-[52px] font-bold leading-tight text-brand-navy">
+                            Solusi Keamanan &amp; IT Terpercaya untuk <span class="text-brand-blue">Bisnis &amp; Rumah</span> Anda
+                        </h1>
+                        <p class="font-lato text-lg text-slate-500 leading-relaxed max-w-xl">
+                            Kami menyediakan instalasi, integrasi, dan pemeliharaan sistem keamanan serta infrastruktur
+                            IT dengan standar profesional tinggi untuk memastikan aset Anda aman dan operasi bisnis
+                            berjalan lancar.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <a class="inline-flex items-center justify-center gap-2 bg-brand-red text-white font-bold px-8 py-4 rounded-xl hover:bg-red-600 hover:shadow-xl hover:shadow-red-500/20 transition-all duration-300 text-base" href="#kontak">
+                                Konsultasi Sekarang
+                                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+                            </a>
+                            <a class="inline-flex items-center justify-center gap-2 border-2 border-brand-blue text-brand-blue font-bold px-8 py-4 rounded-xl hover:bg-brand-blue hover:text-white transition-all duration-300 text-base bg-transparent" href="#layanan">
+                                <span class="material-symbols-outlined text-xl">eye</span>
+                                Lihat Layanan
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-8 pt-4">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-blue icon-fill text-xl">check_circle</span>
+                                <span class="text-sm font-semibold text-slate-600">Garansi Resmi</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-brand-blue icon-fill text-xl">check_circle</span>
+                                <span class="text-sm font-semibold text-slate-600">Teknisi Bersertifikat</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative fade-right">
+                        <div class="relative w-full h-[350px] md:h-[480px] lg:h-[520px] rounded-3xl overflow-hidden shadow-2xl shadow-brand-navy/10">
+                            <div class="absolute inset-0 bg-cover bg-center w-full h-full"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_cQeNbvJ3DTWU_lwpWQuk6j2zUdufNlxc37W1YNegpe92ZQ7Jn62qYLyUXL4Vc4yHHWUYMt6NSdWvcJ6sk0XSvqnJgbZMbR0qtsVWQdsY_UJsw7VOYVJo2APVmR4fgCgmXxvCKXYsX9bUPudgcETVXhiph2Ua8Q0w6a6Yen5te1GeZXO9YqbSMKGJB2QzjXDn7tmgpYesUG5F-4BvrbMIRZHyr4TJTMMgKThAkzlezFs8LAtfKW90DRSeDzc9xIJU93Z9DFQ7Ngk')">
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/40 to-transparent"></div>
+                            <!-- Floating badge -->
+                            <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm rounded-2xl p-4 flex items-center gap-4 shadow-lg">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-green-600 icon-fill">shield</span>
+                                </div>
+                                <div>
+                                    <p class="font-poppins font-bold text-sm text-brand-navy">Keamanan Terjamin 24/7</p>
+                                    <p class="font-lato text-xs text-slate-500">Monitoring real-time dengan support responsif</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative elements -->
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-brand-blue/10 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-6 -left-6 w-28 h-28 bg-brand-red/10 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter -->
+        <section class="bg-white py-12 border-y border-slate-100">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center stagger-children" id="stats-section">
+                    <div>
+                        <div class="font-poppins text-3xl md:text-4xl font-bold text-brand-blue stat-number" data-target="500">0</div>
+                        <p class="font-lato text-sm text-slate-500 mt-1 font-semibold">Proyek Selesai</p>
+                    </div>
+                    <div>
+                        <div class="font-poppins text-3xl md:text-4xl font-bold text-brand-blue stat-number" data-target="100">0</div>
+                        <p class="font-lato text-sm text-slate-500 mt-1 font-semibold">Klien Puas</p>
+                    </div>
+                    <div>
+                        <div class="font-poppins text-3xl md:text-4xl font-bold text-brand-blue stat-number" data-target="10">0</div>
+                        <p class="font-lato text-sm text-slate-500 mt-1 font-semibold">Tahun Pengalaman</p>
+                    </div>
+                    <div>
+                        <div class="font-poppins text-3xl md:text-4xl font-bold text-brand-blue stat-number" data-target="15">0</div>
+                        <p class="font-lato text-sm text-slate-500 mt-1 font-semibold">Teknisi Ahli</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Partners -->
+        <section class="bg-brand-navy py-10 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <p class="font-lato text-xs text-brand-blue uppercase tracking-[0.2em] font-bold text-center mb-8">Didukung oleh Brand Global Terpercaya</p>
+            </div>
+            <div class="relative">
+                <div class="flex logo-scroll whitespace-nowrap" style="width: max-content;">
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">HIKVISION</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">HiLook</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">DAHUA</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">EZVIZ</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">CP PLUS</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">HONEYWELL</span>
+                    <!-- Duplicate for seamless scroll -->
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">HIKVISION</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">HiLook</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">DAHUA</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">EZVIZ</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">CP PLUS</span>
+                    <span class="font-poppins text-2xl text-white/40 font-bold tracking-wider mx-12 hover:text-white transition-colors duration-300 cursor-default">HONEYWELL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layanan Kami -->
+        <section id="layanan" class="bg-brand-light py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 fade-up">
+                    <span class="inline-block font-lato text-xs font-bold text-brand-blue uppercase tracking-[0.2em] bg-blue-50 px-4 py-2 rounded-full mb-4">Layanan Kami</span>
+                    <h2 class="font-poppins text-3xl md:text-4xl font-bold text-brand-navy mb-4">Layanan &amp; Solusi Terbaik</h2>
+                    <p class="font-lato text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">Kami menghadirkan infrastruktur teknologi komprehensif yang dirancang khusus untuk meningkatkan efisiensi operasional dan keamanan aset Anda.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children" id="services-grid">
+                    <!-- Card 1 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">videocam</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">CCTV</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Sistem pemantauan resolusi tinggi untuk keamanan 24/7 dengan fitur remote access.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">lock</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">Access Control</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Manajemen akses pintu cerdas &amp; biometrik terintegrasi modern.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">confirmation_number</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">Mesin Antrian</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Solusi manajemen antrian digital untuk layanan pelanggan.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">fingerprint</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">Mesin Absensi</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Pencatatan kehadiran presisi dengan teknologi biometrik mutakhir.</p>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">developer_board</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">Running Text</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Display LED dinamis untuk informasi dan promosi interaktif.</p>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">phone_in_talk</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">PABX</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Sistem telekomunikasi internal andal untuk efisiensi kantor.</p>
+                    </div>
+                    <!-- Card 7 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">point_of_sale</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">Peralatan Kasir</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Hardware POS lengkap untuk transaksi bisnis yang cepat &amp; akurat.</p>
+                    </div>
+                    <!-- Card 8 -->
+                    <div class="card-shine bg-white rounded-2xl p-6 border border-slate-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-500/5 hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+                        <div class="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:scale-110 transition-all duration-300">
+                            <span class="material-symbols-outlined text-brand-blue text-2xl group-hover:text-white transition-colors">computer</span>
+                        </div>
+                        <h3 class="font-poppins font-bold text-base text-brand-navy mb-2">PC Build Up</h3>
+                        <p class="font-lato text-sm text-slate-500 leading-relaxed">Perakitan komputer performa tinggi sesuai kebutuhan spesifik Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mengapa Memilih Kami -->
+        <section id="profil" class="bg-brand-navy py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <div class="fade-left">
+                        <span class="inline-block font-lato text-xs font-bold text-brand-blue uppercase tracking-[0.2em] bg-brand-blue/10 px-4 py-2 rounded-full mb-6">Mengapa Kami?</span>
+                        <h2 class="font-poppins text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
+                            Garansi Resmi <span class="text-brand-blue">100%</span> Terjamin
+                        </h2>
+                        <p class="font-lato text-lg text-slate-400 mb-8 leading-relaxed">
+                            Kepercayaan Anda adalah prioritas kami. Setiap instalasi dan produk dilengkapi dengan
+                            jaminan kualitas dan dukungan teknis penuh.
+                        </p>
+                        <div class="flex items-center gap-6">
+                            <div class="text-center">
+                                <div class="font-poppins text-4xl font-bold text-brand-blue">5+</div>
+                                <p class="font-lato text-xs text-slate-400 mt-1">Merek Tersedia</p>
+                            </div>
+                            <div class="w-px h-12 bg-white/10"></div>
+                            <div class="text-center">
+                                <div class="font-poppins text-4xl font-bold text-brand-blue">24</div>
+                                <p class="font-lato text-xs text-slate-400 mt-1">Jam Support</p>
+                            </div>
+                            <div class="w-px h-12 bg-white/10"></div>
+                            <div class="text-center">
+                                <div class="font-poppins text-4xl font-bold text-brand-blue">100%</div>
+                                <p class="font-lato text-xs text-slate-400 mt-1">Garansi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-4 stagger-children" id="why-us-cards">
+                        <div class="card-shine flex items-start gap-5 bg-white/5 p-5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 cursor-default">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-brand-blue icon-fill text-xl">verified_user</span>
+                            </div>
+                            <div>
+                                <h3 class="font-poppins font-bold text-base text-white mb-1">Profesional &amp; Berpengalaman</h3>
+                                <p class="font-lato text-sm text-slate-400 leading-relaxed">Tim teknisi tersertifikasi dengan jam terbang tinggi menangani berbagai skala proyek keamanan dan IT.</p>
+                            </div>
+                        </div>
+                        <div class="card-shine flex items-start gap-5 bg-white/5 p-5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 cursor-default">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-brand-blue icon-fill text-xl">architecture</span>
+                            </div>
+                            <div>
+                                <h3 class="font-poppins font-bold text-base text-white mb-1">Instalasi Rapi &amp; Estetis</h3>
+                                <p class="font-lato text-sm text-slate-400 leading-relaxed">Kami memperhatikan detail estetika bangunan; kabel dan perangkat terpasang rapi tanpa merusak interior.</p>
+                            </div>
+                        </div>
+                        <div class="card-shine flex items-start gap-5 bg-white/5 p-5 rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300 cursor-default">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-brand-blue icon-fill text-xl">support_agent</span>
+                            </div>
+                            <div>
+                                <h3 class="font-poppins font-bold text-base text-white mb-1">Support Terbaik</h3>
+                                <p class="font-lato text-sm text-slate-400 leading-relaxed">Layanan purna jual responsif siap membantu Anda kapanpun terjadi kendala pada sistem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produk Section -->
+        <section id="produk" class="bg-white py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 fade-up">
+                    <span class="inline-block font-lato text-xs font-bold text-brand-blue uppercase tracking-[0.2em] bg-blue-50 px-4 py-2 rounded-full mb-4">Produk Kami</span>
+                    <h2 class="font-poppins text-3xl md:text-4xl font-bold text-brand-navy mb-4">Produk Unggulan</h2>
+                    <p class="font-lato text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">Pilihan produk berkualitas tinggi dari brand-brand terpercaya untuk kebutuhan keamanan dan operasional bisnis Anda.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-children" id="products-grid">
+                    <!-- Product 1 -->
+                    <div class="group bg-brand-light rounded-2xl overflow-hidden border border-slate-100 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300">
+                        <div class="relative h-52 bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center overflow-hidden">
+                            <span class="material-symbols-outlined text-7xl text-brand-blue/30 group-hover:scale-110 transition-transform duration-500">videocam</span>
+                            <div class="absolute top-4 right-4 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-full">Best Seller</div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold text-brand-blue bg-blue-50 px-2 py-1 rounded">HIKVISION</span>
+                            </div>
+                            <h3 class="font-poppins font-bold text-lg text-brand-navy mb-2">IP Camera 4MP</h3>
+                            <p class="font-lato text-sm text-slate-500 mb-4 leading-relaxed">CCTV IP Camera 4 Megapixel dengan fitur night vision dan AI detection.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                </div>
+                                <a href="#kontak" class="font-lato text-sm font-bold text-brand-blue hover:text-brand-red transition-colors">Lihat Detail &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="group bg-brand-light rounded-2xl overflow-hidden border border-slate-100 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300">
+                        <div class="relative h-52 bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center overflow-hidden">
+                            <span class="material-symbols-outlined text-7xl text-brand-blue/30 group-hover:scale-110 transition-transform duration-500">fingerprint</span>
+                            <div class="absolute top-4 right-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Terbaru</div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold text-brand-blue bg-blue-50 px-2 py-1 rounded">DAHUA</span>
+                            </div>
+                            <h3 class="font-poppins font-bold text-lg text-brand-navy mb-2">Mesin Absensi Face</h3>
+                            <p class="font-lato text-sm text-slate-500 mb-4 leading-relaxed">Mesin absensi dengan teknologi face recognition dan fingerprint combo.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-slate-300 text-sm icon-fill">star</span>
+                                </div>
+                                <a href="#kontak" class="font-lato text-sm font-bold text-brand-blue hover:text-brand-red transition-colors">Lihat Detail &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="group bg-brand-light rounded-2xl overflow-hidden border border-slate-100 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300">
+                        <div class="relative h-52 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center overflow-hidden">
+                            <span class="material-symbols-outlined text-7xl text-brand-blue/30 group-hover:scale-110 transition-transform duration-500">lock</span>
+                            <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">Populer</div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold text-brand-blue bg-blue-50 px-2 py-1 rounded">EZVIZ</span>
+                            </div>
+                            <h3 class="font-poppins font-bold text-lg text-brand-navy mb-2">Smart Lock Pro</h3>
+                            <p class="font-lato text-sm text-slate-500 mb-4 leading-relaxed">Smart door lock dengan akses sidik jari, kartu, PIN, dan mobile app.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                    <span class="material-symbols-outlined text-amber-400 text-sm icon-fill">star</span>
+                                </div>
+                                <a href="#kontak" class="font-lato text-sm font-bold text-brand-blue hover:text-brand-red transition-colors">Lihat Detail &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak Section -->
+        <section id="kontak" class="bg-brand-light py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 fade-up">
+                    <span class="inline-block font-lato text-xs font-bold text-brand-blue uppercase tracking-[0.2em] bg-blue-50 px-4 py-2 rounded-full mb-4">Hubungi Kami</span>
+                    <h2 class="font-poppins text-3xl md:text-4xl font-bold text-brand-navy mb-4">Konsultasi Gratis</h2>
+                    <p class="font-lato text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">Hubungi kami untuk konsultasi, survey lokasi, atau penawaran harga terbaik untuk proyek Anda.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-2 flex flex-col gap-6 fade-left">
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <h3 class="font-poppins font-bold text-lg text-brand-navy mb-6">Informasi Kontak</h3>
+                            <div class="flex flex-col gap-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-brand-blue text-xl">location_on</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-poppins font-semibold text-sm text-brand-navy">Alamat</p>
+                                        <p class="font-lato text-sm text-slate-500">Medan, Sumatera Utara, Indonesia</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-brand-blue text-xl">call</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-poppins font-semibold text-sm text-brand-navy">Telepon / WhatsApp</p>
+                                        <p class="font-lato text-sm text-slate-500">0813-6443-4709</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-brand-blue text-xl">mail</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-poppins font-semibold text-sm text-brand-navy">Email</p>
+                                        <p class="font-lato text-sm text-slate-500">info@progresifsolusindo.co.id</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+                                        <span class="material-symbols-outlined text-brand-blue text-xl">schedule</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-poppins font-semibold text-sm text-brand-navy">Jam Kerja</p>
+                                        <p class="font-lato text-sm text-slate-500">Senin - Sabtu: 08:00 - 17:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Quick WhatsApp -->
+                        <a href="https://wa.me/6281364434709" target="_blank" class="group flex items-center gap-4 bg-green-50 rounded-2xl p-5 border border-green-100 hover:bg-green-500 transition-all duration-300">
+                            <div class="w-12 h-12 rounded-xl bg-green-500 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-white text-xl">chat</span>
+                            </div>
+                            <div>
+                                <p class="font-poppins font-bold text-sm text-green-700 group-hover:text-white transition-colors">Chat WhatsApp Langsung</p>
+                                <p class="font-lato text-xs text-green-600 group-hover:text-green-100 transition-colors">Respon cepat dalam hitungan menit</p>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-3 fade-right">
+                        <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm">
+                            <h3 class="font-poppins font-bold text-lg text-brand-navy mb-6">Kirim Pesan</h3>
+                            <form id="contact-form" class="flex flex-col gap-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="font-lato text-sm font-semibold text-slate-600 block mb-2">Nama Lengkap *</label>
+                                        <input type="text" required placeholder="Masukkan nama Anda" class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 font-lato text-sm text-brand-navy placeholder:text-slate-400 focus:outline-none focus:border-brand-blue transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="font-lato text-sm font-semibold text-slate-600 block mb-2">No. WhatsApp *</label>
+                                        <input type="tel" required placeholder="08xxx" class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 font-lato text-sm text-brand-navy placeholder:text-slate-400 focus:outline-none focus:border-brand-blue transition-all">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="font-lato text-sm font-semibold text-slate-600 block mb-2">Email</label>
+                                    <input type="email" placeholder="email@domain.com" class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 font-lato text-sm text-brand-navy placeholder:text-slate-400 focus:outline-none focus:border-brand-blue transition-all">
+                                </div>
+                                <div>
+                                    <label class="font-lato text-sm font-semibold text-slate-600 block mb-2">Layanan yang Diminati *</label>
+                                    <select required class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 font-lato text-sm text-brand-navy focus:outline-none focus:border-brand-blue transition-all bg-white">
+                                        <option value="" disabled selected>Pilih layanan</option>
+                                        <option>CCTV</option>
+                                        <option>Access Control</option>
+                                        <option>Mesin Antrian</option>
+                                        <option>Mesin Absensi</option>
+                                        <option>Running Text</option>
+                                        <option>PABX</option>
+                                        <option>Peralatan Kasir</option>
+                                        <option>PC Build Up</option>
+                                        <option>Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="font-lato text-sm font-semibold text-slate-600 block mb-2">Pesan / Keterangan</label>
+                                    <textarea rows="4" placeholder="Ceritakan kebutuhan Anda..." class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 font-lato text-sm text-brand-navy placeholder:text-slate-400 focus:outline-none focus:border-brand-blue transition-all resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-brand-red text-white font-poppins font-bold py-4 rounded-xl hover:bg-red-600 hover:shadow-lg hover:shadow-red-500/20 transition-all duration-300 flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-xl">send</span>
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                            <!-- Success message (hidden by default) -->
+                            <div id="form-success" class="hidden mt-4 bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-3">
+                                <span class="material-symbols-outlined text-green-600 icon-fill">check_circle</span>
+                                <p class="font-lato text-sm text-green-700 font-semibold">Pesan berhasil dikirim! Kami akan segera menghubungi Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-brand-navy text-white">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <!-- Brand -->
+                    <div>
+                        <a class="font-poppins text-xl font-bold flex items-center gap-1 mb-4" href="#beranda">
+                            <span class="text-brand-red">PROGRESIF</span>
+                            <span class="text-white">SOLUSINDO</span>
+                        </a>
+                        <p class="font-lato text-sm text-slate-400 leading-relaxed mb-6">Solusi keamanan dan IT terpercaya untuk bisnis &amp; rumah Anda. Profesional, inovatif, dan berkomitmen.</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-brand-blue transition-colors tooltip-container">
+                                <span class="material-symbols-outlined text-lg">share</span>
+                                <span class="tooltip-text">Share</span>
+                            </a>
+                            <a href="https://wa.me/6281364434709" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-green-500 transition-colors tooltip-container">
+                                <span class="material-symbols-outlined text-lg">chat</span>
+                                <span class="tooltip-text">WhatsApp</span>
+                            </a>
+                            <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white hover:bg-blue-600 transition-colors tooltip-container">
+                                <span class="material-symbols-outlined text-lg">mail</span>
+                                <span class="tooltip-text">Email</span>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Layanan -->
+                    <div>
+                        <h4 class="font-poppins font-bold text-sm uppercase tracking-wider text-white mb-4">Layanan</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li><a href="#layanan" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">CCTV</a></li>
+                            <li><a href="#layanan" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Access Control</a></li>
+                            <li><a href="#layanan" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Mesin Antrian</a></li>
+                            <li><a href="#layanan" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Mesin Absensi</a></li>
+                            <li><a href="#layanan" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Running Text</a></li>
+                            <li><a href="#layanan" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">PABX &amp; POS</a></li>
+                        </ul>
+                    </div>
+                    <!-- Perusahaan -->
+                    <div>
+                        <h4 class="font-poppins font-bold text-sm uppercase tracking-wider text-white mb-4">Perusahaan</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li><a href="#profil" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Tentang Kami</a></li>
+                            <li><a href="#produk" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Produk</a></li>
+                            <li><a href="#kontak" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Hubungi Kami</a></li>
+                            <li><a href="#beranda" class="font-lato text-sm text-slate-400 hover:text-white transition-colors">Beranda</a></li>
+                        </ul>
+                    </div>
+                    <!-- Kontak -->
+                    <div>
+                        <h4 class="font-poppins font-bold text-sm uppercase tracking-wider text-white mb-4">Kontak</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-brand-blue text-base mt-0.5">location_on</span>
+                                <span class="font-lato text-sm text-slate-400">Medan, Sumatera Utara</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-brand-blue text-base mt-0.5">call</span>
+                                <span class="font-lato text-sm text-slate-400">0813-6443-4709</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-brand-blue text-base mt-0.5">mail</span>
+                                <span class="font-lato text-sm text-slate-400">info@progresifsolusindo.co.id</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-brand-blue text-base mt-0.5">schedule</span>
+                                <span class="font-lato text-sm text-slate-400">Senin - Sabtu, 08:00 - 17:00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="font-lato text-sm text-slate-500">&copy; 2026 PROGRESIF SOLUSINDO. All rights reserved.</p>
+                    <p class="font-lato text-xs text-slate-600">Profesional &bull; Inovatif &bull; Terpercaya &bull; Komitmen</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a class="fixed bottom-8 right-8 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50 group"
+        href="https://wa.me/6281364434709" target="_blank">
+        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.004 2.667C8.64 2.667 2.671 8.636 2.671 16c0 2.368.624 4.595 1.712 6.54L2.667 29.333l6.968-1.79A13.26 13.26 0 0016.004 29.333C23.368 29.333 29.337 23.366 29.337 16S23.368 2.667 16.004 2.667zm0 24.034c-2.232 0-4.368-.608-6.22-1.756l-.444-.27-4.132 1.072 1.1-4.024-.288-.456A10.58 10.58 0 015.42 16c0-5.856 4.768-10.624 10.584-10.624S26.588 10.144 26.588 16s-4.768 10.624-10.584 10.701zm5.808-7.94c-.32-.16-1.896-.936-2.192-1.044-.296-.108-.512-.16-.728.16s-.824 1.044-1.012 1.26c-.188.216-.376.24-.696.08-.32-.16-1.352-.496-2.576-1.584-.952-.848-1.596-1.896-1.784-2.216-.188-.32-.02-.492.14-.648.144-.144.32-.376.48-.564.16-.188.212-.32.32-.536.108-.216.052-.404-.028-.564-.08-.16-.728-1.76-.996-2.412-.26-.632-.528-.548-.728-.556-.188-.008-.404-.008-.62-.008-.216 0-.564.08-.86.404-.296.32-1.124 1.1-1.124 2.68 0 1.58 1.152 3.108 1.312 3.324.16.216 2.264 3.456 5.488 4.848.768.332 1.368.53 1.836.678.772.246 1.476.212 2.032.128.62-.096 1.896-.776 2.164-1.524.268-.748.268-1.39.188-1.524-.08-.132-.296-.216-.616-.376z" fill="white"/>
+        </svg>
+        <span class="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75 animate-ping -z-10"></span>
+    </a>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-top" class="scroll-top-btn fixed bottom-8 left-8 w-12 h-12 bg-brand-navy text-white rounded-xl flex items-center justify-center shadow-lg hover:bg-brand-blue transition-all z-50">
+        <span class="material-symbols-outlined text-xl">keyboard_arrow_up</span>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+
+        // Scroll-triggered animations
+        const animatedElements = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in, .stagger-children');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animatedElements.forEach(el => observer.observe(el));
+
+        // Counter animation
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let statsAnimated = false;
+
+        function animateCounters() {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current) + '+';
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        stat.textContent = target + '+';
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        const statsSection = document.getElementById('stats-section');
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !statsAnimated) {
+                statsAnimated = true;
+                animateCounters();
+            }
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(statsSection);
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scroll-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Contact form handling
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate form submission
+            const btn = contactForm.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined text-xl animate-spin">progress_activity</span> Mengirim...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                contactForm.reset();
+                btn.innerHTML = '<span class="material-symbols-outlined text-xl">send</span> Kirim Pesan';
+                btn.disabled = false;
+                formSuccess.classList.remove('hidden');
+
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+    </script>
+
+</body>
+
+</html>
